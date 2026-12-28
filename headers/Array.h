@@ -48,7 +48,7 @@ namespace DSA {
 			int Location = 0;
 			for (int i = 0; i < length; i++) {
 
-				if (info[i] == item) {
+				if (info[i] > item) {
 					Location = i;
 					break;
 				}
@@ -69,7 +69,7 @@ namespace DSA {
 			int Location = 0;
 			for (int i = 0; i < length; i++) {
 
-				if (info[i] == item) {
+				if (info[i] > item) {
 					Location = i;
 					break;
 				}
