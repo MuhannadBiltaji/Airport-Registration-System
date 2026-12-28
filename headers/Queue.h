@@ -1,18 +1,22 @@
 #pragma once
+#include<iostream>
 
 // Hadi part corrected by Muhannad Biltaji
 
 namespace DSA {
 
-    template<class T>
-    struct Node {
-        T data;
-        Node<T>* next;
-    };
+   
 
     template<class T>
     class Queue {
     private:
+
+        template<class T>
+        struct Node {
+            T data;
+            Node<T>* next;
+        };
+
         int length;
         Node<T>* front;
         Node<T>* rear;
@@ -61,7 +65,7 @@ namespace DSA {
 
         T peek() {
             if (isEmpty()) {
-                return -1;
+                return;
             }
 
             return (front->data);
