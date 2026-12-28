@@ -14,15 +14,18 @@
 //muhannad Biltaji part:
 namespace DSA {
 
-	template <class T>
-	struct Node {
-		T data;
-		Node<T>* Next;
-	};
+
 
 	template <class T>
 	class UnsortedLinkedList {
 	private:
+
+		template <class T>
+		struct Node {
+			T data;
+			Node<T>* Next;
+		};
+
 		int length; // find total size
 		Node<T>* listData; //pointer to Locate First Element in List
 		Node<T>* CurrentPos;
