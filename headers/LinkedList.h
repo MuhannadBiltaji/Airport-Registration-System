@@ -11,7 +11,7 @@
 // identify Template to story any possible Type of Data
 // Using nodes to Link the List each other
 
-
+//muhannad Biltaji part:
 namespace DSA {
 
 	template <class T>
@@ -50,7 +50,7 @@ namespace DSA {
 				listData = listData->Next;
 				delete pointer;
 			}
-
+			length = 0;
 		}
 
 		bool isFull() {
@@ -76,9 +76,10 @@ namespace DSA {
 					Location = Location->Next;
 				}
 			}
+			return false;
 
 		}
-		void InsertInfo(T info) {
+		void InsertInfo(T item) {
 			if (!isFull()) {
 				Node<T>* NodeInfo = new Node<T>();
 				NodeInfo->data = item;
@@ -90,7 +91,7 @@ namespace DSA {
 		void DeleteItem(T item) {
 			Node<T>* Location = listData;
 			Node<T>* preLocation = nullptr;
-			while (Location->item != item && Location != nullptr) {
+			while (Location->data != item && Location != nullptr) {
 				preLocation = Location;
 				Location = Location->Next;
 		
@@ -112,8 +113,8 @@ namespace DSA {
 
 		void getNextItem(T& item) {
 			if (!IsLastItem()) {
-				item = CurrentPos->Info;
-				CurrentPos = CurrentPos->next;
+				item = CurrentPos->data;
+				CurrentPos = CurrentPos->Next;
 
 			}
 			
@@ -129,11 +130,12 @@ namespace DSA {
 				cout << Location->data << " ";
 				Location = Location->Next;
 			}
-
+			cout << endl;
 
 		}
 
 	};
+
 	template <class T>
 	class SortedLinkedList {
 	private:
@@ -179,7 +181,7 @@ namespace DSA {
 				delete pointer;
 
 			}
-
+			length = 0;
 
 		}
 
@@ -193,11 +195,15 @@ namespace DSA {
 				else if (Location->data < item) {
 					Location = Location->Next;
 				}
+				else if (Location->data > item) {
+					return false;
+				}
 			}
-
+			return false;
 		}
 
 		void InsertItem(T item) {
+
 			Node<T>* NodeInfo = new Node<T>();
 			Node<T>* Location = listData;
 			Node<T>* preLocation = nullptr;
@@ -262,7 +268,7 @@ namespace DSA {
 				cout << Location->data << " ";
 				Location = Location->Next;
 			}
-
+			cout << endl;
 
 		}
 
