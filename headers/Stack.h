@@ -10,13 +10,14 @@
 namespace DSA {
 
 	template <typename t>
-	struct Card {
-		t data;
-		Card<t>* bottom; //((next))
-	};
-
-	template <typename t>
 	class Stack {
+	private:
+		template <typename t>
+		struct Card {
+			t data;
+			Card<t>* bottom; //((next))
+		};
+
 		Card<t>* top;
 		int len;
 	public:
